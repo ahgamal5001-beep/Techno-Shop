@@ -320,3 +320,17 @@ font-size: 25px;
 .btm_header .sign_regs_icon a:hover svg {
   color: #d8ecff;
 }
+
+/* The header must paint above the page content so the category menu is
+   reachable: without this the hero section covers the open menu. */
+.top-header {
+  position: relative;
+  z-index: 31;
+}
+.btm_header {
+  position: relative;
+  z-index: 30;
+}
+.btm_header .category_nav .category_nav_list {
+  z-index: 40;
+}
