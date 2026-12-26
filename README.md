@@ -1,16 +1,67 @@
-# React + Vite
+# Techno Shop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A storefront homepage for a tech e-commerce shop, built with React and Vite.
 
-Currently, two official plugins are available:
+**Live demo:** https://ahgamal5001-beep.github.io/Techno-Shop/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Techno Shop homepage](docs/home-desktop.png)
 
-## React Compiler
+## What it does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Header** with the shop logo, a product search field, and wishlist and cart icons.
+- **Category navigation** with a dropdown that is filled from the products API's category list.
+- **Hero slider**: three promotional banners that autoplay with pagination dots (Swiper).
+- **Product carousels** for five categories — smartphones, mobile accessories, laptops, sports accessories and sunglasses. Each card shows the product image, title, star rating, price, and action icons (add to cart, wishlist, share) that appear on hover.
+- **Live product data** from the public [DummyJSON](https://dummyjson.com) API at runtime. There is no backend and no API key.
 
-## Expanding the ESLint configuration
+<p align="left">
+  <img src="docs/home-mobile.png" alt="Techno Shop on a phone" width="280">
+</p>
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Stack
+
+| Layer | Choice |
+| --- | --- |
+| UI | React 19 |
+| Build | Vite 8 |
+| Routing | react-router-dom 7 |
+| Sliders | Swiper 14 |
+| Icons | react-icons 5 |
+| Styling | Plain CSS (one stylesheet per component) |
+
+## Run it locally
+
+```bash
+git clone https://github.com/ahgamal5001-beep/Techno-Shop.git
+cd Techno-Shop
+npm install
+npm run dev
+```
+
+Vite prints the local address (usually http://localhost:5173).
+
+Production build:
+
+```bash
+npm run build     # writes dist/ and a copy of index.html as dist/404.html
+npm run preview   # serve the production build locally
+```
+
+## Deploying to GitHub Pages
+
+The site is deployed from the `gh-pages` branch.
+
+- `vite.config.js` sets `base: '/Techno-Shop/'` so asset URLs resolve under the project path.
+- The build writes `dist/404.html` as a copy of `index.html`, so a deep link or a refresh on a sub-path still loads the app instead of GitHub's 404 page.
+
+## Still to build
+
+- Cart and wishlist are UI only: the counters are fixed at 0 and nothing is added to state.
+- The search field and the category links are not wired to results yet.
+- About, Accessories, Blog and Contact are in the nav but have no routes yet.
+- The star rating on each card is static rather than the product's real rating.
+- The layout is designed for desktop; on a phone the page scales down instead of reflowing.
+
+## Author
+
+Ahmed Gamal — front-end developer, React and JavaScript.
