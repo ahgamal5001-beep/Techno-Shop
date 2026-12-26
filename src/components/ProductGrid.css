@@ -1,0 +1,22 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
+  padding: 10px 0 40px;
+}
+.product-grid .product {
+  width: 100%;
+}
+.product-grid .product .icons {
+  right: 20px;
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .product-grid .product .icons {
+    right: 8px;
+  }
+}

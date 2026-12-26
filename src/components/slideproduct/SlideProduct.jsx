@@ -1,7 +1,6 @@
-import React from "react";
 import Product from "./Product";
 import "./SlideProduct.css";
-
+import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
@@ -9,13 +8,20 @@ import "swiper/css/navigation";
 
 import { Navigation, Autoplay } from "swiper/modules";
 
-function SlideProduct({ title, data }) {
+function SlideProduct({ title, subtitle, slug, data }) {
   return (
     <div className="slide-products slide">
       <div className="container">
         <div className="top-slide">
-          <h2>{title}</h2>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing.</p>
+          <div className="top-slide-text">
+            <h2>{title}</h2>
+            <p>{subtitle}</p>
+          </div>
+          {slug ? (
+            <Link className="view-all" to={`/category/${slug}`}>
+              View all
+            </Link>
+          ) : null}
         </div>
 
         <Swiper
@@ -26,7 +32,7 @@ function SlideProduct({ title, data }) {
             768: { slidesPerView: 3 },
             992: { slidesPerView: 4 },
           }}
-          loop={true}
+          loop={(data?.length ?? 0) > 4}
           autoplay={{
             delay: 2100,
             disableOnInteraction: false,

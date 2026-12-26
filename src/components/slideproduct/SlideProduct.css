@@ -166,3 +166,87 @@ transition: .5s;
     height: 32px;
   }
 }
+
+/* ===== Clickable cards and their action buttons ===== */
+.product-link {
+  display: block;
+  color: inherit;
+}
+.top-slide {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.top-slide .top-slide-text {
+  min-width: 0;
+}
+.top-slide .view-all {
+  flex: 0 0 auto;
+  font-size: 14px;
+  color: var(--main-color);
+  border: 1px solid var(--main-color);
+  border-radius: 30px;
+  padding: 6px 14px;
+  margin-bottom: 4px;
+  transition: 0.2s;
+}
+.top-slide .view-all:hover {
+  background: var(--main-color);
+  color: var(--white-color);
+}
+.product .icons button {
+  width: 40px;
+  height: 40px;
+  background: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100%;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  color: var(--color-heading);
+  font-size: 15px;
+  transition: 0.2s;
+}
+.product .icons button:hover {
+  background: var(--main-color);
+  color: var(--white-color);
+}
+.product .icons button.saved {
+  color: #e63946;
+}
+.product .icons button.saved:hover {
+  background: #e63946;
+  color: var(--white-color);
+}
+.product .stars svg.empty-star {
+  fill: #dcdcdc;
+}
+.product .name-product h3 {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--color-heading);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  min-height: 43px;
+}
+@media (max-width: 768px) {
+  .product .icons button {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .top-slide .view-all {
+    font-size: 13px;
+    padding: 5px 11px;
+  }
+  .product .name-product h3 {
+    font-size: 15px;
+    min-height: 40px;
+  }
+}

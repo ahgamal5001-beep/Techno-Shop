@@ -282,3 +282,41 @@ font-size: 25px;
     z-index: 4;
   }
 }
+
+/* ===== Interactive header controls (search, cart, wishlist, category menu) ===== */
+.top-header .header_icons .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-heading);
+  background: none;
+}
+.top-header .header_icons .icon:hover svg {
+  color: var(--main-color);
+  transition: 0.2s;
+}
+.btm_header .category_nav .category_btn {
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--white-color);
+}
+.btm_header .category_nav .category_btn p {
+  margin: 0;
+}
+.btm_header .category_nav .category_btn.open {
+  background: #0079ca;
+}
+.btm_header .category_nav .category_nav_list a.current {
+  color: var(--main-color);
+  background: #eaf6ff;
+}
+.btm_header .sign_regs_icon a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btm_header .sign_regs_icon a:hover svg {
+  color: #d8ecff;
+}

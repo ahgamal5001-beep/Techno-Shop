@@ -37,7 +37,7 @@ function HeroSlider() {
                   Microsoft xbox <br /> 360 Controller
                 </h3>
                 <p>Widows xp/10/7/8 Ps,3 Tv Box</p>
-                <Link to="/" className="btn">
+                <Link to="/accessories" className="btn">
                   Shop Now
                 </Link>
               </div>
@@ -50,7 +50,7 @@ function HeroSlider() {
                   Microsoft xbox <br /> 360 Controller
                 </h3>
                 <p>Widows xp/10/7/8 Ps,3 Tv Box</p>
-                <Link to="/" className="btn">
+                <Link to="/accessories" className="btn">
                   Shop Now
                 </Link>
               </div>
@@ -63,7 +63,7 @@ function HeroSlider() {
                   Microsoft xbox <br /> 360 Controller
                 </h3>
                 <p>Widows xp/10/7/8 Ps,3 Tv Box</p>
-                <Link to="/" className="btn">
+                <Link to="/accessories" className="btn">
                   Shop Now
                 </Link>
               </div>

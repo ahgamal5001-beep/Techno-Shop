@@ -1,64 +1,63 @@
-import React, { useEffect, useState } from "react";
 import HeroSlider from "../../components/HeroSlider";
 import "./Home.css";
 import SlideProduct from "../../components/slideproduct/SlideProduct";
-
-const categories = [
-  "smartphones",
-  "mobile-accessories",
-  "laptops",
-  "sports-accessories",
-  "sunglasses",
-];
+import {
+  FEATURED_CATEGORIES,
+  allProducts,
+  formatPrice,
+  getCategory,
+  productsByCategory,
+} from "../../lib/catalog";
+import { usePageTitle } from "../../lib/usePageTitle";
+import { Link } from "react-router-dom";
 
 function Home() {
-  const [products, setProducts] = useState({});
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const results = await Promise.all(
-          categories.map(async (category) => {
-            const res = await fetch(
-              `https://dummyjson.com/products/category/${category}`
-            );
-
-            const data = await res.json();
-
-            return {
-              [category]: data.products,
-            };
-          })
-        );
-
-        const productsData = Object.assign({}, ...results);
-        setProducts(productsData);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProducts();
-  }, []);
+  usePageTitle("Home");
 
   return (
     <div>
       <HeroSlider />
 
-      {loading ? (
-        <p>Loading...</p>
-      ) : (
-        categories.map((category) => (
+      {FEATURED_CATEGORIES.map((slug) => {
+        const items = productsByCategory(slug);
+        if (!items.length) return null;
+        const category = getCategory(slug);
+        const prices = items.map((item) => item.price);
+        const subtitle = `${items.length} products · ${formatPrice(
+          Math.min(...prices)
+        )} to ${formatPrice(Math.max(...prices))}`;
+        return (
           <SlideProduct
-            key={category}
-            title={category}
-            data={products[category]}
+            key={slug}
+            title={category?.name ?? slug}
+            slug={slug}
+            subtitle={subtitle}
+            data={items}
           />
-        ))
-      )}
+        );
+      })}
+
+      <section className="home-browse">
+        <div className="container">
+          <div className="home-browse-box">
+            <div>
+              <h2>Looking for something specific?</h2>
+              <p>
+                Search all {allProducts.length} products by name, brand or category, or browse
+                every category in the shop.
+              </p>
+            </div>
+            <div className="home-browse-actions">
+              <Link className="btn" to="/search">
+                Search the catalogue
+              </Link>
+              <Link className="btn btn-outline" to="/accessories">
+                Shop accessories
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
