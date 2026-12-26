@@ -20,6 +20,12 @@ function SlideProduct({ title, data }) {
 
         <Swiper
           slidesPerView={4}
+          breakpoints={{
+            0: { slidesPerView: 1.15 },
+            480: { slidesPerView: 2.15 },
+            768: { slidesPerView: 3 },
+            992: { slidesPerView: 4 },
+          }}
           loop={true}
           autoplay={{
             delay: 2100,

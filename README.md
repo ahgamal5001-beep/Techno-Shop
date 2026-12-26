@@ -13,6 +13,7 @@ A storefront homepage for a tech e-commerce shop, built with React and Vite.
 - **Hero slider**: three promotional banners that autoplay with pagination dots (Swiper).
 - **Product carousels** for five categories — smartphones, mobile accessories, laptops, sports accessories and sunglasses. Each card shows the product image, title, star rating, price, and action icons (add to cart, wishlist, share) that appear on hover.
 - **Live product data** from the public [DummyJSON](https://dummyjson.com) API at runtime. There is no backend and no API key.
+- **Responsive layout**: the desktop design is unchanged, and on phones the header wraps into two rows, the nav links get their own row, the hero stacks its image above the text, and each carousel shows one card at a time.
 
 <p align="left">
   <img src="docs/home-mobile.png" alt="Techno Shop on a phone" width="280">
@@ -60,7 +61,6 @@ The site is deployed from the `gh-pages` branch.
 - The search field and the category links are not wired to results yet.
 - About, Accessories, Blog and Contact are in the nav but have no routes yet.
 - The star rating on each card is static rather than the product's real rating.
-- The layout is designed for desktop; on a phone the page scales down instead of reflowing.
 
 ## Author
 

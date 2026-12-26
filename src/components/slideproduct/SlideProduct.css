@@ -105,3 +105,64 @@ transition: .5s;
     border-radius: 100%;
     cursor: pointer;
 }
+/* ===== Small screens only. Desktop product card rules above are untouched. ===== */
+@media (max-width: 768px) {
+  .slide-products {
+    padding: 24px 0;
+  }
+  .top-slide {
+    padding: 8px 0 14px;
+  }
+  .top-slide h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .top-slide p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .slide-products .swiper-slide {
+    padding: 0 5px;
+  }
+  .slide-products .swiper-button-next,
+  .slide-products .swiper-button-prev {
+    --swiper-navigation-size: 18px;
+  }
+  .product {
+    width: 100%;
+    padding: 18px 12px;
+    border-radius: 12px;
+  }
+  .product .img-product {
+    height: 140px;
+    padding: 0 6px;
+    margin-bottom: 14px;
+  }
+  .product .img-product img {
+    height: 120px;
+  }
+  .product .name-product h3 {
+    font-size: 15px;
+    line-height: 1.35;
+    min-height: 40px;
+  }
+  .product .stars {
+    margin: 10px 0;
+    gap: 3px;
+  }
+  .product .stars svg {
+    font-size: 15px;
+  }
+  .product .price {
+    font-size: 17px;
+  }
+  .product .icons {
+    top: 34%;
+    right: 8px;
+    gap: 8px;
+  }
+  .product .icons span {
+    width: 32px;
+    height: 32px;
+  }
+}

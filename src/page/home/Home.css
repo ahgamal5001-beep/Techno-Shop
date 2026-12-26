@@ -43,3 +43,53 @@
   margin-top: 2.5vw;
   margin-bottom: 2.5vw;
 }
+
+/* ===== Small screens only. Desktop hero rules above are untouched. ===== */
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 10px;
+    margin-bottom: 28px;
+  }
+  .hero .swiper {
+    --swiper-pagination-bottom: 2px;
+    padding-bottom: 24px;
+  }
+  .hero .swiper-slide {
+    display: flex;
+    flex-direction: column-reverse;
+    background: var(--bg-color);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .hero .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .hero .swiper-slide .content {
+    position: static;
+    transform: none;
+    padding: 14px 12px 18px;
+    text-align: center;
+    color: var(--color-heading);
+  }
+  .hero .swiper-slide .content h4 {
+    font-size: 11px;
+    margin-bottom: 6px;
+    color: var(--p-color);
+  }
+  .hero .swiper-slide .content h3 {
+    font-size: 20px;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .hero .swiper-slide .content p {
+    font-size: 12px;
+    margin: 0 0 12px;
+  }
+  .hero .swiper-slide .content .btn {
+    margin: 0 auto;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
