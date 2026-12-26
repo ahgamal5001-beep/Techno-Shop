@@ -14,6 +14,17 @@ export function productUrl(id) {
 function Product({ item }) {
   const { addToCart, toggleWishlist, isWishlisted, notify } = useStore();
   const saved = isWishlisted(item.id);
+  const inStock = item.stock > 0;
+
+  function handleAdd(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!inStock) {
+      notify(`Out of stock: ${item.title}`);
+      return;
+    }
+    addToCart(item.id);
+  }
 
   async function handleShare(event) {
     event.preventDefault();
@@ -58,9 +69,11 @@ function Product({ item }) {
       <div className="icons">
         <button
           type="button"
-          onClick={() => addToCart(item.id)}
-          aria-label={`Add ${item.title} to cart`}
-          title="Add to cart"
+          onClick={handleAdd}
+          aria-label={
+            inStock ? `Add ${item.title} to cart` : `${item.title} is out of stock`
+          }
+          title={inStock ? "Add to cart" : "Out of stock"}
         >
           <FaCartArrowDown />
         </button>

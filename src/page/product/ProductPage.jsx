@@ -133,8 +133,9 @@ function ProductPage() {
               type="button"
               className="btn pdp-add"
               onClick={() => addToCart(product.id, qty)}
+              disabled={product.stock === 0}
             >
-              Add to cart
+              {product.stock === 0 ? "Out of stock" : "Add to cart"}
             </button>
 
             <button

@@ -763,3 +763,9 @@
     font-size: 13px;
   }
 }
+
+.pdp-add:disabled {
+  background: #b9c2c8;
+  cursor: not-allowed;
+  scale: 1;
+}
